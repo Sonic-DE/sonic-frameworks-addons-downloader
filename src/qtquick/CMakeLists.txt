@@ -32,7 +32,8 @@ target_link_libraries(knewstuff_qml_STATIC PUBLIC
     KF6::NewStuffCore
 )
 
-ecm_add_qml_module(newstuffqmlplugin URI "org.kde.newstuff" VERSION 1.0)
+# No extra qmldir: one in private/ would overwrite the org.kde.newstuff.private module's qmldir.
+ecm_add_qml_module(newstuffqmlplugin URI "org.kde.newstuff" VERSION 1.0 NO_GENERATE_EXTRA_QMLDIRS)
 
 target_sources(newstuffqmlplugin PRIVATE
     qmlplugin.cpp
